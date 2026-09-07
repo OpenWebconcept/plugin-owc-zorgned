@@ -1,0 +1,8 @@
+# Files
+.DS_Store
+.phpunit.cache/
+.phpunit.result.cache
+
+# Folders
+node_modules
+vendor

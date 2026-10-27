@@ -1,15 +1,13 @@
 <?php
-
-/*
-|--------------------------------------------------------------------------
-| ABSPATH
-|--------------------------------------------------------------------------
-|
-| Every plugin file guards with `if (! defined('ABSPATH')) { exit; }`. Define
-| it before anything autoloads a plugin class, otherwise that guard silently
-| kills the test process (no output, exit code 0).
-|
-*/
+/**
+ * Pest bootstrap.
+ *
+ * Every plugin file guards with `if (! defined('ABSPATH')) { exit; }`. Define
+ * it before anything autoloads a plugin class, otherwise that guard silently
+ * kills the test process (no output, exit code 0).
+ *
+ * @package OWC_ZorgNed
+ */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	define( 'ABSPATH', __DIR__ . '/../' );
@@ -40,7 +38,10 @@ uses( TestCase::class )->in( __DIR__ );
 |
 */
 
-function get_option( $key, $default = false )
+/**
+ * Stub for get_option().
+ */
+function get_option( $key, $default_value = false )
 {
 	if ( 'owc_zorgned_settings' === $key ) {
 		return array(
@@ -50,15 +51,21 @@ function get_option( $key, $default = false )
 		);
 	}
 
-	return $default;
+	return $default_value;
 }
 
-function __( $text, $domain = 'default' )
+/**
+ * Stub for __().
+ */
+function __( $text, $domain = 'default' ) // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- Must match the WordPress signature.
 {
 	return $text;
 }
 
+/**
+ * Stub for date_i18n().
+ */
 function date_i18n( $format, $timestamp = null )
 {
-	return date( $format, $timestamp ?? time() );
+	return date( $format, $timestamp ?? time() ); // phpcs:ignore WordPress.DateTime.RestrictedFunctions.date_date -- gmdate() would change the stub's output.
 }

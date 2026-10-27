@@ -1,4 +1,9 @@
 <?php
+/**
+ * Link interfaces to their concretions.
+ *
+ * @package OWC_ZorgNed
+ */
 
 declare(strict_types=1);
 
@@ -9,10 +14,6 @@ use OWC\ZorgNed\Repositories\AanvragenRepository;
 
 use function OWC\Api\ZorgNed\zorgnedSetting;
 use function OWC\Api\ZorgNed\zorgnedApiClient;
-
-/**
- * Link interfaces to their concretions.
- */
 
 return array(
 	/**

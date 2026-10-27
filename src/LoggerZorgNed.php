@@ -1,7 +1,4 @@
 <?php
-
-declare(strict_types=1);
-
 /**
  * A wrapper class for the Monolog Logger.
  * Integrates with the DI container to check if logging is enabled before processing log entries.
@@ -10,6 +7,8 @@ declare(strict_types=1);
  * @author  Yard | Digital Agency
  * @since   0.1.0
  */
+
+declare(strict_types=1);
 
 namespace OWC\ZorgNed;
 

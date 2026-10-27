@@ -1,7 +1,4 @@
 <?php
-
-declare(strict_types=1);
-
 /**
  * Base block: resolves the resident's BSN and renders the block-editor placeholder.
  *
@@ -9,6 +6,8 @@ declare(strict_types=1);
  * @author  Yard | Digital Agency
  * @since   0.1.0
  */
+
+declare(strict_types=1);
 
 namespace OWC\ZorgNed\Blocks;
 
@@ -62,11 +61,13 @@ abstract class Block
 		}
 
 		if (defined( 'REST_REQUEST' ) && REST_REQUEST) {
-			if ('edit' === ( $_GET['action'] ?? '' )) {
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only detection of a block editor REST request.
+			if ('edit' === sanitize_text_field( wp_unslash( $_GET['action'] ?? '' ) )) {
 				return true;
 			}
 
-			if ('user' === ( $_GET['_locale'] ?? '' )) {
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only detection of a block editor REST request.
+			if ('user' === sanitize_text_field( wp_unslash( $_GET['_locale'] ?? '' ) )) {
 				return true;
 			}
 		}

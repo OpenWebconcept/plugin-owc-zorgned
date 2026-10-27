@@ -1,7 +1,4 @@
 <?php
-
-declare(strict_types=1);
-
 /**
  * OWC ZorgNed.
  *
@@ -25,6 +22,8 @@ declare(strict_types=1);
  * Requires PHP:      8.1
  * Requires Plugins:  cmb2
  */
+
+declare(strict_types=1);
 
 /**
  * Exit when accessed directly.

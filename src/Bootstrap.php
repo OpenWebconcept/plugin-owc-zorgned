@@ -1,7 +1,4 @@
 <?php
-
-declare(strict_types=1);
-
 /**
  * Bootstrap providers and containers.
  *
@@ -9,6 +6,8 @@ declare(strict_types=1);
  * @author  Yard | Digital Agency
  * @since   0.1.0
  */
+
+declare(strict_types=1);
 
 namespace OWC\ZorgNed;
 
@@ -36,11 +35,15 @@ final class Bootstrap
 {
 	/**
 	 * Dependency Injection container.
+	 *
+	 * @var ContainerInterface
 	 */
 	private static ContainerInterface $container;
 
 	/**
 	 * Dependency providers.
+	 *
+	 * @var array
 	 */
 	private array $providers;
 

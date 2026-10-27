@@ -80,3 +80,32 @@ it(
 		->and( $view['beschikking']['producten'][0]['toegewezen_product']['toewijzingen'][0]['toewijzing_nummer'] )->toBe( 'TW-1' );
 	}
 );
+
+it(
+	'adds a download url to each document',
+	function () {
+		$aanvraag = Aanvraag::fromArray(
+			array(
+				'identificatie'       => 'AANVR-3',
+				'procesIdentificatie' => 'PROC-3',
+				'casusIdentificatie'  => 'CASUS-3',
+				'regeling'            => array(
+					'identificatie' => 'WMO',
+					'omschrijving'  => 'Wmo',
+				),
+				'hulpvraag'           => array( 'datumRegistratie' => '2026-01-05' ),
+				'documenten'          => array(
+					array(
+						'documentidentificatie' => 'DOC 1/2',
+						'datumDefinitief'       => '2026-02-02T10:30:00',
+						'omschrijving'          => 'Beschikking',
+					),
+				),
+			)
+		);
+
+		$view = ( new AanvraagTransformer() )->to_view_array( $aanvraag );
+
+		expect( $view['documenten'][0]['url'] )->toBe( 'https://example.test/wmo-document/DOC%201%2F2/' );
+	}
+);

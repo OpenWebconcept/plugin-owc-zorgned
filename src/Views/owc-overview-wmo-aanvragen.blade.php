@@ -90,7 +90,7 @@
 					<h4>{{ __('Documenten', 'owc-zorgned') }}</h4>
 					<ul>
 						@foreach ($aanvraag['documenten'] as $document)
-							<li>{{ $document['omschrijving'] }}@if ($document['datum']) ({{ $document['datum'] }})@endif</li>
+							<li><a href="{{ $document['url'] }}" download>{{ $document['omschrijving'] }}</a>@if ($document['datum']) ({{ $document['datum'] }})@endif</li>
 						@endforeach
 					</ul>
 				</section>

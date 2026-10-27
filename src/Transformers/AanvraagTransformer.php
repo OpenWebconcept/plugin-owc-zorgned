@@ -26,6 +26,7 @@ use OWC\Api\ZorgNed\DTO\Documentinfo;
 use OWC\Api\ZorgNed\DTO\BeschiktProduct;
 use OWC\Api\ZorgNed\Enum\ResultaatEnum;
 use OWC\Api\ZorgNed\DTO\ToegewezenProduct;
+use OWC\ZorgNed\Providers\DocumentDownloadServiceProvider;
 
 /**
  * Produces both overview and detail information for an aanvraag in a single
@@ -130,6 +131,7 @@ class AanvraagTransformer
 			'identificatie' => $document->documentidentificatie,
 			'omschrijving'  => $document->omschrijving ?? $document->bestandsnaam ?? __( 'Document', 'owc-zorgned' ),
 			'datum'         => $this->format_date( $document->datumDefinitief ),
+			'url'           => DocumentDownloadServiceProvider::document_url( $document->documentidentificatie ),
 		);
 	}
 

@@ -69,3 +69,29 @@ function date_i18n( $format, $timestamp = null )
 {
 	return date( $format, $timestamp ?? time() ); // phpcs:ignore WordPress.DateTime.RestrictedFunctions.date_date -- gmdate() would change the stub's output.
 }
+
+/**
+ * Stub for home_url().
+ */
+function home_url( $path = '' )
+{
+	return 'https://example.test/' . ltrim( $path, '/' );
+}
+
+/**
+ * Stub for user_trailingslashit().
+ */
+function user_trailingslashit( $url )
+{
+	return rtrim( $url, '/' ) . '/';
+}
+
+/**
+ * Simplified stub for sanitize_file_name(): spaces become dashes, other special characters are removed.
+ */
+function sanitize_file_name( $filename )
+{
+	$filename = preg_replace( '/\s+/', '-', trim( $filename ) );
+
+	return trim( preg_replace( '/[^A-Za-z0-9._-]/', '', $filename ), '.-_' );
+}

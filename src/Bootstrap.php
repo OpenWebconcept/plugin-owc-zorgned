@@ -21,6 +21,7 @@ if ( ! defined( 'ABSPATH' )) {
 use DI\ContainerBuilder;
 use OWC\ZorgNed\Providers\BladeServiceProvider;
 use OWC\ZorgNed\Providers\BlockServiceProvider;
+use OWC\ZorgNed\Providers\DocumentDownloadServiceProvider;
 use OWC\ZorgNed\Providers\ZorgNedApiServiceProvider;
 use Psr\Container\ContainerInterface;
 
@@ -67,6 +68,7 @@ final class Bootstrap
 			ZorgNedApiServiceProvider::class,
 			BladeServiceProvider::class,
 			BlockServiceProvider::class,
+			DocumentDownloadServiceProvider::class,
 		);
 
 		foreach ($providers as &$provider) {

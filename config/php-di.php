@@ -11,6 +11,7 @@ use DI\Container;
 use OWC\ZorgNed\LoggerZorgNed;
 use OWC\ZorgNed\Services\WmoOverviewService;
 use OWC\ZorgNed\Repositories\AanvragenRepository;
+use OWC\ZorgNed\Repositories\DocumentenRepository;
 
 use function OWC\Api\ZorgNed\zorgnedSetting;
 use function OWC\Api\ZorgNed\zorgnedApiClient;
@@ -41,6 +42,9 @@ return array(
 	},
 	'zorgned.aanvragen-repository'       => function ( Container $container ) {
 		return new AanvragenRepository( $container->get( 'zorgned.client' ) );
+	},
+	'zorgned.documenten-repository'      => function ( Container $container ) {
+		return new DocumentenRepository( $container->get( 'zorgned.client' ) );
 	},
 	'zorgned.wmo-overview-service'       => function ( Container $container ) {
 		return new WmoOverviewService(

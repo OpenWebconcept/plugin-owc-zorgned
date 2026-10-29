@@ -1,0 +1,8 @@
+@import '@nl-design-system-candidate/heading-css/dist/heading.css';
+@import '@gemeente-denhaag/file/dist/index.css';
+
+.owc-error {
+	border: 1px solid #d63638;
+	border-radius: 4px;
+	padding: 1rem 1.5rem;
+}

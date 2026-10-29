@@ -1,6 +1,6 @@
 <?php
 /**
- * "Mijn Wmo aanvragen" block: overview and detail of the resident's Wmo aanvragen.
+ * "Mijn Wmo aanvragen" block: overview of the resident's voorzieningen.
  *
  * @package OWC_ZorgNed
  * @author  Yard | Digital Agency
@@ -18,17 +18,13 @@ if ( ! defined( 'ABSPATH' )) {
 	exit;
 }
 
-use OWC\ZorgNed\Auth\ResidentContext;
-use OWC\ZorgNed\ContainerResolver;
-use OWC\ZorgNed\Services\LoggerService;
-use OWC\ZorgNed\Transformers\AanvraagTransformer;
-use Throwable;
+use OWC\ZorgNed\Transformers\VoorzieningCardTransformer;
 use WP_Block;
 
 /**
  * @since 0.1.0
  */
-class MijnWmoAanvragen extends Block
+class MijnWmoAanvragen extends AanvragenBlock
 {
 	/**
 	 * @inheritDoc
@@ -40,48 +36,23 @@ class MijnWmoAanvragen extends Block
 				'owc-block-editor-placeholder',
 				array(
 					'title'       => __( 'Mijn Wmo aanvragen', 'owc-zorgned' ),
-					'description' => __( 'Toont een overzicht van de Wmo-aanvragen voor de ingelogde inwoner.', 'owc-zorgned' ),
+					'description' => __( 'Toont een overzicht van de Wmo-voorzieningen en -aanvragen voor de ingelogde inwoner.', 'owc-zorgned' ),
 				)
 			);
 		}
 
-		$gemeentecode = ResidentContext::make()->gemeentecode();
+		return $this->render_with_aanvragen(
+			static function ( array $aanvragen ): string {
+				$groups = ( new VoorzieningCardTransformer() )->to_card_groups( $aanvragen );
 
-		if ('' === $gemeentecode) {
-			LoggerService::log( 'error', 'Geen gemeentecode geconfigureerd voor de ZorgNed-koppeling.' );
-
-			return owc_zorgned_render_view(
-				'owc-error',
-				array( 'message' => __( 'Deze functionaliteit is nog niet correct geconfigureerd.', 'owc-zorgned' ) )
-			);
-		}
-
-		try {
-			$aanvragen = ContainerResolver::make()->get( 'zorgned.wmo-overview-service' )
-				->get_wmo_aanvragen_for_resident( $this->bsn, $gemeentecode );
-		} catch (Throwable $e) {
-			LoggerService::log_exception( $e, array( 'context' => 'Ophalen Wmo-aanvragen uit ZorgNed' ) );
-
-			return owc_zorgned_render_view(
-				'owc-error',
-				array( 'message' => __( 'Je Wmo-gegevens konden niet worden opgehaald. Probeer het later opnieuw.', 'owc-zorgned' ) )
-			);
-		}
-
-		if (array() === $aanvragen) {
-			return owc_zorgned_render_view(
-				'owc-error',
-				array( 'message' => __( 'Er zijn geen Wmo-aanvragen gevonden.', 'owc-zorgned' ) )
-			);
-		}
-
-		$transformer = new AanvraagTransformer();
-
-		return owc_zorgned_render_view(
-			'owc-overview-wmo-aanvragen',
-			array(
-				'aanvragen' => array_map( array( $transformer, 'to_view_array' ), $aanvragen ),
-			)
+				return owc_zorgned_render_view(
+					'owc-overview-wmo-aanvragen',
+					array(
+						'lopende_voorzieningen'   => $groups['lopend'],
+						'afgeronde_voorzieningen' => $groups['afgerond'],
+					)
+				);
+			}
 		);
 	}
 }

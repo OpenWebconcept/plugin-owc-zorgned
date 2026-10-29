@@ -25,6 +25,7 @@ use OWC\Api\ZorgNed\DTO\Beschikking;
 use OWC\Api\ZorgNed\DTO\Documentinfo;
 use OWC\Api\ZorgNed\DTO\BeschiktProduct;
 use OWC\Api\ZorgNed\Enum\ResultaatEnum;
+use OWC\Api\ZorgNed\Enum\LeveringsvormEnum;
 use OWC\Api\ZorgNed\DTO\ToegewezenProduct;
 use OWC\ZorgNed\Providers\DocumentDownloadServiceProvider;
 
@@ -36,6 +37,8 @@ use OWC\ZorgNed\Providers\DocumentDownloadServiceProvider;
  */
 class AanvraagTransformer
 {
+	use FormatsDates;
+
 	public function to_view_array( Aanvraag $aanvraag ): array
 	{
 		return array(
@@ -67,7 +70,17 @@ class AanvraagTransformer
 			return __( 'Toegewezen', 'owc-zorgned' );
 		}
 
-		return __( 'Afgewezen', 'owc-zorgned' );
+		// Only "afgewezen" when every product is: an unknown resultaat must not be shown as a rejection.
+		$niet_afgewezen = array_filter(
+			$resultaten,
+			static fn ( ?ResultaatEnum $resultaat ): bool => ResultaatEnum::Afgewezen !== $resultaat
+		);
+
+		if (array() === $niet_afgewezen) {
+			return __( 'Afgewezen', 'owc-zorgned' );
+		}
+
+		return __( 'Besluit genomen', 'owc-zorgned' );
 	}
 
 	private function map_beschikking( Beschikking $beschikking ): array
@@ -85,6 +98,7 @@ class AanvraagTransformer
 		return array(
 			'omschrijving'       => $product->product->omschrijving,
 			'resultaat'          => $product->resultaat?->value,
+			'resultaat_label'    => null === $product->resultaat ? $this->unknown_code_label( $product->resultaatCode ) : $this->resultaat_label( $product->resultaat ),
 			'toegewezen_product' => null === $product->toegewezenProduct ? null : $this->map_toegewezen_product( $product->toegewezenProduct ),
 		);
 	}
@@ -92,15 +106,16 @@ class AanvraagTransformer
 	private function map_toegewezen_product( ToegewezenProduct $product ): array
 	{
 		return array(
-			'geldig_vanaf'  => $this->format_date( $product->datumIngangGeldigheid ),
-			'geldig_tot'    => $this->format_date( $product->datumEindeGeldigheid ),
-			'actueel'       => $product->actueel,
-			'omvang'        => $product->omvang?->omschrijving,
-			'budget'        => $product->budget,
-			'leveringsvorm' => $product->leveringsvorm?->value,
-			'leverancier'   => $product->leverancier?->omschrijving,
-			'toelichting'   => $product->toelichting,
-			'toewijzingen'  => array_map( array( $this, 'map_toewijzing' ), $product->toewijzingen ),
+			'geldig_vanaf'        => $this->format_date( $product->datumIngangGeldigheid ),
+			'geldig_tot'          => $this->format_date( $product->datumEindeGeldigheid ),
+			'actueel'             => $product->actueel,
+			'omvang'              => $product->omvang?->omschrijving,
+			'budget'              => $product->budget,
+			'leveringsvorm'       => $product->leveringsvorm?->value,
+			'leveringsvorm_label' => null === $product->leveringsvorm ? $this->unknown_code_label( $product->leveringsvormCode ) : $this->leveringsvorm_label( $product->leveringsvorm ),
+			'leverancier'         => $product->leverancier?->omschrijving,
+			'toelichting'         => $product->toelichting,
+			'toewijzingen'        => array_map( array( $this, 'map_toewijzing' ), $product->toewijzingen ),
 		);
 	}
 
@@ -132,21 +147,43 @@ class AanvraagTransformer
 			'omschrijving'  => $document->omschrijving ?? $document->bestandsnaam ?? __( 'Document', 'owc-zorgned' ),
 			'datum'         => $this->format_date( $document->datumDefinitief ),
 			'url'           => DocumentDownloadServiceProvider::document_url( $document->documentidentificatie ),
+			'extensie'      => strtolower( pathinfo( (string) $document->bestandsnaam, PATHINFO_EXTENSION ) ),
 		);
 	}
 
-	private function format_date( ?string $date ): ?string
+	/**
+	 * Labels follow the descriptions of LeveringsvormEnum in the ZorgNed OpenAPI spec.
+	 * The match is exhaustive: a new enum case without a label fails AanvraagTransformerTest.
+	 */
+	private function leveringsvorm_label( LeveringsvormEnum $leveringsvorm ): string
 	{
-		if (null === $date || '' === $date) {
-			return null;
-		}
+		return match ($leveringsvorm) {
+			LeveringsvormEnum::Zin => __( 'Zorg in natura', 'owc-zorgned' ),
+			LeveringsvormEnum::Pgb => __( 'Persoonsgebonden budget (pgb)', 'owc-zorgned' ),
+			LeveringsvormEnum::Fin => __( 'Financiële tegemoetkoming in de kosten', 'owc-zorgned' ),
+			LeveringsvormEnum::Omniet => __( 'Om niet', 'owc-zorgned' ),
+			LeveringsvormEnum::RenteLozeLening => __( 'Renteloze lening', 'owc-zorgned' ),
+			LeveringsvormEnum::RenteDragendeLening => __( 'Rentedragende lening', 'owc-zorgned' ),
+		};
+	}
 
-		$timestamp = strtotime( $date );
+	/**
+	 * The match is exhaustive: a new enum case without a label fails AanvraagTransformerTest.
+	 */
+	private function resultaat_label( ResultaatEnum $resultaat ): string
+	{
+		return match ($resultaat) {
+			ResultaatEnum::Toegewezen => __( 'Toegewezen', 'owc-zorgned' ),
+			ResultaatEnum::Afgewezen => __( 'Afgewezen', 'owc-zorgned' ),
+		};
+	}
 
-		if (false === $timestamp) {
-			return $date;
-		}
-
-		return date_i18n( 'j F Y', $timestamp );
+	/**
+	 * A value ZorgNed returns that is not (yet) a known enum case is shown as is, better
+	 * something than nothing. The unknown value itself is logged by the zorgned-api package.
+	 */
+	private function unknown_code_label( ?string $code ): ?string
+	{
+		return null === $code ? null : ucfirst( $code );
 	}
 }

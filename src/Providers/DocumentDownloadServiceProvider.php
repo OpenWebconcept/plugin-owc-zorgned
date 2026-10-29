@@ -54,19 +54,9 @@ class DocumentDownloadServiceProvider extends ServiceProvider
 		return $vars;
 	}
 
-	/**
-	 * Registers the rewrite rule and flushes the rewrite rules once when the rule is not stored yet,
-	 * e.g. after updating an already active plugin, where no activation hook runs.
-	 */
 	public function register_rewrite_rule(): void
 	{
-		add_rewrite_rule( self::REWRITE_REGEX, 'index.php?' . self::QUERY_VAR . '=$matches[1]', 'top' );
-
-		$rules = get_option( 'rewrite_rules' );
-
-		if (is_array( $rules ) && ! array_key_exists( self::REWRITE_REGEX, $rules )) {
-			flush_rewrite_rules( false );
-		}
+		$this->add_rewrite_rule_and_flush_when_missing( self::REWRITE_REGEX, 'index.php?' . self::QUERY_VAR . '=$matches[1]' );
 	}
 
 	public function maybe_handle_document_download(): void

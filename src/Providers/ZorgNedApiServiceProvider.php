@@ -18,8 +18,10 @@ if ( ! defined( 'ABSPATH' )) {
 	exit;
 }
 
+use OWC\Api\ZorgNed\Support\EnumValue;
 use OWC\Api\ZorgNed\WordPress\ClientProvider;
 use OWC\Api\ZorgNed\WordPress\SettingsProvider;
+use OWC\ZorgNed\Services\LoggerService;
 
 /**
  * Registers the settings page and API client provided by owc/zorgned-api,
@@ -37,5 +39,12 @@ class ZorgNedApiServiceProvider extends ServiceProvider
 	{
 		( new SettingsProvider() )->register();
 		( new ClientProvider() )->register();
+
+		// Values ZorgNed returns that this plugin does not know yet end up in the plugin log.
+		EnumValue::onUnknownValue(
+			static function ( string $message ): void {
+				LoggerService::log( 'warning', $message );
+			}
+		);
 	}
 }

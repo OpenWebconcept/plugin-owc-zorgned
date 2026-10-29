@@ -4,12 +4,13 @@
   "name": "owc-zorgned/mijn-wmo-aanvragen",
   "version": "1.0.0",
   "title": "Mijn Wmo aanvragen",
-  "description": "Toont een overzicht van de Wmo-aanvragen voor de ingelogde inwoner.",
+  "description": "Toont een overzicht van de Wmo-voorzieningen en -aanvragen voor de ingelogde inwoner.",
   "supports": {
     "html": false
   },
   "textdomain": "owc-zorgned",
   "editorScript": "file:./index.js",
   "editorStyle": "file:./index.css",
-  "style": "file:./style-index.css"
+  "style": "file:./style-index.css",
+  "viewScript": "file:./view.js"
 }

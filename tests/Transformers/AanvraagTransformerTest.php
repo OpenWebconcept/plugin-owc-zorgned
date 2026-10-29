@@ -3,7 +3,50 @@
 use OWC\Api\ZorgNed\DTO\Aanvraag;
 use OWC\Api\ZorgNed\DTO\Regeling;
 use OWC\Api\ZorgNed\DTO\Hulpvraag;
+use OWC\Api\ZorgNed\Enum\LeveringsvormEnum;
+use OWC\Api\ZorgNed\Enum\ResultaatEnum;
+use OWC\Api\ZorgNed\Support\EnumValue;
 use OWC\ZorgNed\Transformers\AanvraagTransformer;
+
+/**
+ * Transforms an aanvraag with a single beschikt product with the given resultaat and leveringsvorm.
+ */
+function transform_aanvraag_with_product( string $resultaat, string $leveringsvorm = 'zin' ): array
+{
+	$aanvraag = Aanvraag::fromArray(
+		array(
+			'identificatie'       => 'AANVR-ENUM',
+			'procesIdentificatie' => 'PROC',
+			'casusIdentificatie'  => 'CASUS',
+			'regeling'            => array(
+				'identificatie' => 'WMO',
+				'omschrijving'  => 'Wmo',
+			),
+			'hulpvraag'           => array( 'datumRegistratie' => '2026-01-05' ),
+			'beschikking'         => array(
+				'beschikkingNummer'  => 1,
+				'beschikteProducten' => array(
+					array(
+						'identificatie'     => 'BP-1',
+						'product'           => array(
+							'identificatie'    => 'P-1',
+							'productsoortCode' => '01',
+							'omschrijving'     => 'Rolstoel',
+						),
+						'resultaat'         => $resultaat,
+						'toegewezenProduct' => array(
+							'datumIngangGeldigheid' => '2026-02-01',
+							'actueel'               => true,
+							'leveringsvorm'         => $leveringsvorm,
+						),
+					),
+				),
+			),
+		)
+	);
+
+	return ( new AanvraagTransformer() )->to_view_array( $aanvraag );
+}
 
 it(
 	'transforms an aanvraag without a beschikking into an "in behandeling" status',
@@ -107,5 +150,54 @@ it(
 		$view = ( new AanvraagTransformer() )->to_view_array( $aanvraag );
 
 		expect( $view['documenten'][0]['url'] )->toBe( 'https://example.test/wmo-document/DOC%201%2F2/' );
+	}
+);
+
+it(
+	'has a label for every leveringsvorm',
+	function ( LeveringsvormEnum $leveringsvorm ) {
+		$view = transform_aanvraag_with_product( 'toegewezen', $leveringsvorm->value );
+
+		expect( $view['beschikking']['producten'][0]['toegewezen_product']['leveringsvorm_label'] )->toBeString()->not->toBeEmpty();
+	}
+)->with( LeveringsvormEnum::cases() );
+
+it(
+	'has a label for every resultaat',
+	function ( ResultaatEnum $resultaat ) {
+		$view = transform_aanvraag_with_product( $resultaat->value );
+
+		expect( $view['beschikking']['producten'][0]['resultaat_label'] )->toBeString()->not->toBeEmpty();
+	}
+)->with( ResultaatEnum::cases() );
+
+it(
+	'shows an unknown resultaat as is, not as afgewezen',
+	function () {
+		EnumValue::onUnknownValue( static fn () => null );
+
+		try {
+			$view = transform_aanvraag_with_product( 'ingetrokken' );
+		} finally {
+			EnumValue::onUnknownValue( null );
+		}
+
+		expect( $view['status'] )->toBe( 'Besluit genomen' )
+		->and( $view['beschikking']['producten'][0]['resultaat_label'] )->toBe( 'Ingetrokken' );
+	}
+);
+
+it(
+	'shows an unknown leveringsvorm as is',
+	function () {
+		EnumValue::onUnknownValue( static fn () => null );
+
+		try {
+			$view = transform_aanvraag_with_product( 'toegewezen', 'voucher' );
+		} finally {
+			EnumValue::onUnknownValue( null );
+		}
+
+		expect( $view['beschikking']['producten'][0]['toegewezen_product']['leveringsvorm_label'] )->toBe( 'Voucher' );
 	}
 );

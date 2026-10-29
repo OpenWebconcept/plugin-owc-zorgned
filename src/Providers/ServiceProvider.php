@@ -32,4 +32,19 @@ class ServiceProvider
 	public function boot(): void
 	{
 	}
+
+	/**
+	 * Registers a rewrite rule and flushes the rewrite rules once when the rule is not stored yet,
+	 * e.g. after updating an already active plugin, where no activation hook runs.
+	 */
+	protected function add_rewrite_rule_and_flush_when_missing( string $regex, string $query ): void
+	{
+		add_rewrite_rule( $regex, $query, 'top' );
+
+		$rules = get_option( 'rewrite_rules' );
+
+		if (is_array( $rules ) && ! array_key_exists( $regex, $rules )) {
+			flush_rewrite_rules( false );
+		}
+	}
 }

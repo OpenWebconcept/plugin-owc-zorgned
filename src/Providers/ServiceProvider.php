@@ -36,15 +36,31 @@ class ServiceProvider
 	/**
 	 * Registers a rewrite rule and flushes the rewrite rules once when the rule is not stored yet,
 	 * e.g. after updating an already active plugin, where no activation hook runs.
+	 *
+	 * The flush waits for wp_loaded: flushing during init would store the rules before other
+	 * plugins and post types have registered theirs on a later init priority, and drop them.
 	 */
 	protected function add_rewrite_rule_and_flush_when_missing( string $regex, string $query ): void
 	{
 		add_rewrite_rule( $regex, $query, 'top' );
 
+		if ($this->rewrite_rule_is_missing( $regex )) {
+			add_action(
+				'wp_loaded',
+				function () use ( $regex ): void {
+					// Checked again: another rule may have flushed the rules already in this request.
+					if ($this->rewrite_rule_is_missing( $regex )) {
+						flush_rewrite_rules( false );
+					}
+				}
+			);
+		}
+	}
+
+	private function rewrite_rule_is_missing( string $regex ): bool
+	{
 		$rules = get_option( 'rewrite_rules' );
 
-		if (is_array( $rules ) && ! array_key_exists( $regex, $rules )) {
-			flush_rewrite_rules( false );
-		}
+		return is_array( $rules ) && ! array_key_exists( $regex, $rules );
 	}
 }

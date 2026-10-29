@@ -16,7 +16,7 @@
 
 	if ($voorziening) {
 	    $items += [
-	        __('Status', 'owc-zorgned') => $voorziening['actueel'] ? __('Lopend', 'owc-zorgned') : __('Beëindigd', 'owc-zorgned'),
+	        __('Status', 'owc-zorgned') => $voorziening['status_label'],
 	        __('Ingangsdatum', 'owc-zorgned') => $voorziening['geldig_vanaf'],
 	        __('Einddatum', 'owc-zorgned') => $voorziening['geldig_tot'],
 	        __('Omvang', 'owc-zorgned') => $voorziening['omvang'],

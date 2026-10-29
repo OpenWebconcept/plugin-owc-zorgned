@@ -203,3 +203,32 @@ it(
 		->and( $cards[0]['card']['context'] )->toBe( 'Besluit op 8 June 2026' );
 	}
 );
+
+it(
+	'shows a toegewezen voorziening that starts in the future as lopend, also when not actueel',
+	function () {
+		$aanvraag = make_card_test_aanvraag(
+			'A-7',
+			array(
+				'beschikking' => array(
+					'beschikkingNummer'  => 5,
+					'beschikteProducten' => array(
+						make_card_test_product(
+							'Rolstoel',
+							'toegewezen',
+							array(
+								'datumIngangGeldigheid' => '2026-06-01',
+								'actueel'               => false,
+							)
+						),
+					),
+				),
+			)
+		);
+
+		$cards = ( new VoorzieningCardTransformer( new DateTimeImmutable( '2026-05-01' ) ) )->to_cards( $aanvraag );
+
+		expect( $cards[0]['lopend'] )->toBeTrue()
+		->and( $cards[0]['card']['context'] )->toBe( 'Vanaf 1 June 2026' );
+	}
+);

@@ -18,6 +18,7 @@ if ( ! defined( 'ABSPATH' )) {
 	exit;
 }
 
+use DateTimeImmutable;
 use OWC\Api\ZorgNed\DTO\Levering;
 use OWC\Api\ZorgNed\DTO\Aanvraag;
 use OWC\Api\ZorgNed\DTO\Toewijzing;
@@ -28,6 +29,7 @@ use OWC\Api\ZorgNed\Enum\ResultaatEnum;
 use OWC\Api\ZorgNed\Enum\LeveringsvormEnum;
 use OWC\Api\ZorgNed\DTO\ToegewezenProduct;
 use OWC\ZorgNed\Providers\DocumentDownloadServiceProvider;
+use OWC\ZorgNed\Support\VoorzieningStatus;
 
 /**
  * Produces both overview and detail information for an aanvraag in a single
@@ -38,6 +40,13 @@ use OWC\ZorgNed\Providers\DocumentDownloadServiceProvider;
 class AanvraagTransformer
 {
 	use FormatsDates;
+
+	private DateTimeImmutable $today;
+
+	public function __construct( ?DateTimeImmutable $today = null )
+	{
+		$this->today = $today ?? current_datetime();
+	}
 
 	public function to_view_array( Aanvraag $aanvraag ): array
 	{
@@ -105,10 +114,14 @@ class AanvraagTransformer
 
 	private function map_toegewezen_product( ToegewezenProduct $product ): array
 	{
+		$status = VoorzieningStatus::for_product( $product, $this->today );
+
 		return array(
 			'geldig_vanaf'        => $this->format_date( $product->datumIngangGeldigheid ),
 			'geldig_tot'          => $this->format_date( $product->datumEindeGeldigheid ),
 			'actueel'             => $product->actueel,
+			'status'              => $status->value,
+			'status_label'        => $status->label(),
 			'omvang'              => $product->omvang?->omschrijving,
 			'budget'              => $product->budget,
 			'leveringsvorm'       => $product->leveringsvorm?->value,

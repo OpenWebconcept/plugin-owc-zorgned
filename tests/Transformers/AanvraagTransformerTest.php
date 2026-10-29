@@ -201,3 +201,44 @@ it(
 		expect( $view['beschikking']['producten'][0]['toegewezen_product']['leveringsvorm_label'] )->toBe( 'Voucher' );
 	}
 );
+
+it(
+	'gives a toegewezen voorziening that starts in the future the status "Nog niet ingegaan"',
+	function () {
+		$aanvraag = Aanvraag::fromArray(
+			array(
+				'identificatie'       => 'AANVR-4',
+				'procesIdentificatie' => 'PROC-4',
+				'casusIdentificatie'  => 'CASUS-4',
+				'regeling'            => array(
+					'identificatie' => 'WMO',
+					'omschrijving'  => 'Wmo',
+				),
+				'hulpvraag'           => array( 'datumRegistratie' => '2026-01-05' ),
+				'beschikking'         => array(
+					'beschikkingNummer'  => 4,
+					'beschikteProducten' => array(
+						array(
+							'identificatie'     => 'BP-1',
+							'product'           => array(
+								'identificatie'    => 'P-1',
+								'productsoortCode' => '01',
+								'omschrijving'     => 'Rolstoel',
+							),
+							'resultaat'         => 'toegewezen',
+							'toegewezenProduct' => array(
+								'datumIngangGeldigheid' => '2026-06-01',
+								'actueel'               => false,
+							),
+						),
+					),
+				),
+			)
+		);
+
+		$view = ( new AanvraagTransformer( new DateTimeImmutable( '2026-05-01' ) ) )->to_view_array( $aanvraag );
+
+		expect( $view['beschikking']['producten'][0]['toegewezen_product']['status'] )->toBe( 'nog-niet-ingegaan' )
+		->and( $view['beschikking']['producten'][0]['toegewezen_product']['status_label'] )->toBe( 'Nog niet ingegaan' );
+	}
+);

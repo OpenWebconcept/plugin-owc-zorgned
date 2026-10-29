@@ -18,10 +18,12 @@ if ( ! defined( 'ABSPATH' )) {
 	exit;
 }
 
+use DateTimeImmutable;
 use OWC\Api\ZorgNed\DTO\Aanvraag;
 use OWC\Api\ZorgNed\DTO\BeschiktProduct;
 use OWC\Api\ZorgNed\Enum\ResultaatEnum;
 use OWC\ZorgNed\Providers\BlockServiceProvider;
+use OWC\ZorgNed\Support\VoorzieningStatus;
 
 /**
  * Produces one case card per voorziening (beschikt product). An aanvraag without
@@ -33,6 +35,13 @@ use OWC\ZorgNed\Providers\BlockServiceProvider;
 class VoorzieningCardTransformer
 {
 	use FormatsDates;
+
+	private DateTimeImmutable $today;
+
+	public function __construct( ?DateTimeImmutable $today = null )
+	{
+		$this->today = $today ?? current_datetime();
+	}
 
 	/**
 	 * @param Aanvraag[] $aanvragen
@@ -111,7 +120,7 @@ class VoorzieningCardTransformer
 			$product->product->omschrijving,
 			array( $regeling, $leverancier ),
 			$this->period( $toegewezen->datumIngangGeldigheid, $toegewezen->datumEindeGeldigheid ),
-			$toegewezen->actueel,
+			VoorzieningStatus::for_product( $toegewezen, $this->today )->is_lopend(),
 			$toegewezen->datumIngangGeldigheid
 		);
 	}

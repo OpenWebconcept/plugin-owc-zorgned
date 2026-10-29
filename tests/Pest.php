@@ -95,3 +95,11 @@ function sanitize_file_name( $filename )
 
 	return trim( preg_replace( '/[^A-Za-z0-9._-]/', '', $filename ), '.-_' );
 }
+
+/**
+ * Stub for current_datetime().
+ */
+function current_datetime()
+{
+	return new DateTimeImmutable();
+}

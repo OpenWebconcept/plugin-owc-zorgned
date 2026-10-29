@@ -1,7 +1,4 @@
 <?php
-
-declare(strict_types=1);
-
 /**
  * Resolve the identity (BSN, gemeentecode) of the logged-in resident.
  *
@@ -9,6 +6,8 @@ declare(strict_types=1);
  * @author  Yard | Digital Agency
  * @since   0.1.0
  */
+
+declare(strict_types=1);
 
 namespace OWC\ZorgNed\Auth;
 
@@ -35,11 +34,15 @@ class ResidentContext
 
 	public function bsn(): string
 	{
-		if ($bsn = $this->handle_digid_idp()) {
+		$bsn = $this->handle_digid_idp();
+
+		if ($bsn) {
 			return $bsn;
 		}
 
-		if ($bsn = $this->handle_digid_saml()) {
+		$bsn = $this->handle_digid_saml();
+
+		if ($bsn) {
 			return $bsn;
 		}
 

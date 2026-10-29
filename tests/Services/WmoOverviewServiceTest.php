@@ -25,6 +25,7 @@ it(
 			{
 			}
 
+			// phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- Must match the parent signature.
 			public function for_resident( string $bsn, string $gemeentecode, ?string $regeling = null ): array
 			{
 				return array(
@@ -50,6 +51,7 @@ it(
 			{
 			}
 
+			// phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- Must match the parent signature.
 			public function for_resident( string $bsn, string $gemeentecode, ?string $regeling = null ): array
 			{
 				return array(

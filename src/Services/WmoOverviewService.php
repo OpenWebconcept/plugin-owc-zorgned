@@ -1,7 +1,4 @@
 <?php
-
-declare(strict_types=1);
-
 /**
  * Central place for resolving and filtering the Wmo-aanvragen of a resident.
  *
@@ -9,6 +6,8 @@ declare(strict_types=1);
  * @author  Yard | Digital Agency
  * @since   0.1.0
  */
+
+declare(strict_types=1);
 
 namespace OWC\ZorgNed\Services;
 

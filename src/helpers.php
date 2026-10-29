@@ -1,7 +1,4 @@
 <?php
-
-declare(strict_types=1);
-
 /**
  * Plugin helpers.
  *
@@ -9,6 +6,8 @@ declare(strict_types=1);
  * @author  Yard | Digital Agency
  * @since   0.1.0
  */
+
+declare(strict_types=1);
 
 /**
  * Exit when accessed directly.
@@ -61,7 +60,7 @@ if ( ! function_exists( 'owc_zorgned_render_view' )) {
 			return $view->run( $file_path, $data );
 		} catch (Throwable $e) {
 			if (defined( 'WP_DEBUG' ) && WP_DEBUG) {
-				error_log( 'Blade render error: ' . $e->getMessage() );
+				error_log( 'Blade render error: ' . $e->getMessage() ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Only when WP_DEBUG is enabled.
 			}
 
 			return '';

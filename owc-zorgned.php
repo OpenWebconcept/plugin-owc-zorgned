@@ -1,7 +1,4 @@
 <?php
-
-declare(strict_types=1);
-
 /**
  * OWC ZorgNed.
  *
@@ -26,6 +23,8 @@ declare(strict_types=1);
  * Requires Plugins:  cmb2
  */
 
+declare(strict_types=1);
+
 /**
  * Exit when accessed directly.
  */
@@ -42,10 +41,17 @@ define( 'OWC_ZORGNED_LOGGER_DEFAULT_MAX_FILES', 7 );
 
 $autoload = __DIR__ . '/vendor/autoload.php';
 
-if (file_exists( $autoload )) {
-	require_once $autoload;
-} else {
-	require_once __DIR__ . '/src/autoload.php';
+/**
+ * When the plugin is installed through the project's Composer, the project already autoloads
+ * the plugin and its dependencies. Loading the plugin's own vendor/ (e.g. installed with dev
+ * dependencies for running tests) would then override the project's package versions.
+ */
+if ( ! class_exists( \OWC\ZorgNed\Bootstrap::class )) {
+	if (file_exists( $autoload )) {
+		require_once $autoload;
+	} else {
+		require_once __DIR__ . '/src/autoload.php';
+	}
 }
 
 add_action(

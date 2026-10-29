@@ -1,7 +1,4 @@
 <?php
-
-declare(strict_types=1);
-
 /**
  * Plugin lifecycle hooks for deactivation.
  *
@@ -9,6 +6,8 @@ declare(strict_types=1);
  * @author  Yard | Digital Agency
  * @since   0.1.0
  */
+
+declare(strict_types=1);
 
 namespace OWC\ZorgNed;
 
@@ -70,9 +69,11 @@ class PluginLifecycle
 			$files    = new RecursiveIteratorIterator( $iterator, RecursiveIteratorIterator::CHILD_FIRST );
 
 			foreach ($files as $file) {
-				$file->isDir() ? rmdir( $file ) : unlink( $file );
+				// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir -- WP_Filesystem is not available here.
+				$file->isDir() ? rmdir( $file->getPathname() ) : wp_delete_file( $file->getPathname() );
 			}
 
+			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir -- WP_Filesystem is not available here.
 			rmdir( $cache_dir );
 		}
 	}

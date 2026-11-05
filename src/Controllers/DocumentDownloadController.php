@@ -70,7 +70,7 @@ class DocumentDownloadController
 	{
 		nocache_headers();
 		header( 'Content-Type: ' . $file->mime_type() );
-		header( sprintf( 'Content-Disposition: attachment; filename="%s"', $file->file_name() ) );
+		header( 'Content-Disposition: ' . $file->content_disposition() );
 		header( 'Content-Length: ' . strlen( $content ) );
 		header( 'X-Content-Type-Options: nosniff' );
 

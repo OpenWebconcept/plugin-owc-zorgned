@@ -143,11 +143,12 @@ it(
 it(
 	'groups the cards into lopend and afgerond, newest first',
 	function () {
-		$toegewezen = static fn ( string $omschrijving, string $start, bool $actueel ): array => make_card_test_product(
+		$toegewezen = static fn ( string $omschrijving, string $start, bool $actueel, ?string $einde = null ): array => make_card_test_product(
 			$omschrijving,
 			'toegewezen',
 			array(
 				'datumIngangGeldigheid' => $start,
+				'datumEindeGeldigheid'  => $einde,
 				'actueel'               => $actueel,
 			)
 		);
@@ -161,7 +162,7 @@ it(
 						'beschikteProducten' => array(
 							$toegewezen( 'Deeltaxi', '2018-01-01', true ),
 							$toegewezen( 'Woonvoorziening', '2023-06-07', true ),
-							$toegewezen( 'Begeleiding', '2025-04-15', false ),
+							$toegewezen( 'Begeleiding', '2025-04-15', false, '2025-10-31' ),
 						),
 					),
 				)

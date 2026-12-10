@@ -22,9 +22,10 @@ use DateTimeImmutable;
 use OWC\Api\ZorgNed\DTO\ToegewezenProduct;
 
 /**
- * Determines the status of a toegewezen voorziening from its geldigheid dates.
- * ZorgNed's actueel flag only decides when the dates do not: actueel is also false
- * for a voorziening that has not started yet, so it does not mean beëindigd on its own.
+ * Determines the status of a toegewezen voorziening from its geldigheid dates only.
+ * ZorgNed's actueel flag is ignored: it is also false for a voorziening that has not
+ * started yet, or that was just toegewezen and has no toewijzingen yet, so it does not
+ * mean beëindigd. Only a datumEindeGeldigheid in the past makes a voorziening beëindigd.
  *
  * @since 0.1.0
  */
@@ -49,8 +50,7 @@ enum VoorzieningStatus: string
 			return self::NogNietIngegaan;
 		}
 
-		// Within its dates but not actueel, e.g. ended early without a new einddatum.
-		return $product->actueel ? self::Lopend : self::Beeindigd;
+		return self::Lopend;
 	}
 
 	public function label(): string

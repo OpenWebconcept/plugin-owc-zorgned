@@ -3,7 +3,7 @@ publiccodeYmlVersion: '0.2'
 name: 'plugin-owc-zorgned'
 applicationSuite: 'OpenWebconcept'
 url: 'https://github.com/OpenWebconcept/plugin-owc-zorgned'
-releaseDate: '2025-12-15'
+releaseDate: '2026-12-15'
 
 platforms:
     - 'web'

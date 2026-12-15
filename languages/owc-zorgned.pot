@@ -1,0 +1,326 @@
+# Copyright (C) 2026 Yard | Digital Agency
+# This file is distributed under the EUPL.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: Yard | Digital Agency <owc@yard.nl>\n"
+"Last-Translator: Yard | Digital Agency <owc@yard.nl>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-15T14:16:03+00:00\n"
+"Project-Id-Version: OWC ZorgNed 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/OpenWebconcept/plugin-owc-zorgned/issues\n"
+"X-Domain: owc-zorgned\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: owc-zorgned.php:11
+msgid "OWC | ZorgNed"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: owc-zorgned.php:12
+msgid "https://github.com/OpenWebconcept/plugin-owc-zorgned"
+msgstr ""
+
+#. Description of the plugin
+#: owc-zorgned.php:13
+msgid "Toont Wmo-gegevens uit ZorgNed in Mijn Omgeving."
+msgstr ""
+
+#. Author of the plugin
+#: owc-zorgned.php:15
+msgid "Yard | Digital Agency"
+msgstr ""
+
+#. Author URI of the plugin
+#: owc-zorgned.php:16
+msgid "https://www.yard.nl"
+msgstr ""
+
+#: src/Blocks/AanvragenBlock.php:47
+#: src/Controllers/DocumentDownloadController.php:49
+msgid "Deze functionaliteit is nog niet correct geconfigureerd."
+msgstr ""
+
+#: src/Blocks/AanvragenBlock.php:59
+msgid "Je Wmo-gegevens konden niet worden opgehaald. Probeer het later opnieuw."
+msgstr ""
+
+#: src/Blocks/Block.php:43
+msgid "Je moet ingelogd zijn om deze informatie te kunnen zien."
+msgstr ""
+
+#: src/Blocks/MijnWmoAanvragen.php:38
+#: src/Views/owc-error.blade.php:11
+msgid "Mijn Wmo aanvragen"
+msgstr ""
+
+#: src/Blocks/MijnWmoAanvragen.php:39
+msgid "Toont een overzicht van de Wmo-voorzieningen en -aanvragen voor de ingelogde inwoner."
+msgstr ""
+
+#: src/Blocks/WmoAanvraag.php:44
+#: src/Blocks/WmoAanvraag.php:60
+#: src/Blocks/WmoAanvraag.php:77
+msgid "Wmo aanvraag"
+msgstr ""
+
+#. translators: %s: page slug
+#: src/Blocks/WmoAanvraag.php:47
+#, php-format
+msgid "Toont de details van een Wmo-aanvraag. Plaats dit blok op de pagina met de slug \"%s\"."
+msgstr ""
+
+#: src/Blocks/WmoAanvraag.php:61
+msgid "Er is geen aanvraag opgegeven om te tonen."
+msgstr ""
+
+#: src/Blocks/WmoAanvraag.php:78
+msgid "De opgevraagde aanvraag is niet gevonden."
+msgstr ""
+
+#: src/Controllers/DocumentDownloadController.php:42
+msgid "Je moet ingelogd zijn om dit document te kunnen downloaden."
+msgstr ""
+
+#: src/Controllers/DocumentDownloadController.php:57
+msgid "Het document kon niet worden gevonden."
+msgstr ""
+
+#: src/Controllers/DocumentDownloadController.php:60
+msgid "Het document kon niet worden opgehaald. Probeer het later opnieuw."
+msgstr ""
+
+#: src/Controllers/DocumentDownloadController.php:85
+msgid "Document downloaden"
+msgstr ""
+
+#: src/Support/VoorzieningStatus.php:59
+msgid "Lopend"
+msgstr ""
+
+#: src/Support/VoorzieningStatus.php:60
+msgid "Nog niet ingegaan"
+msgstr ""
+
+#: src/Support/VoorzieningStatus.php:61
+msgid "Beëindigd"
+msgstr ""
+
+#: src/Transformers/AanvraagTransformer.php:68
+msgid "In behandeling"
+msgstr ""
+
+#: src/Transformers/AanvraagTransformer.php:79
+#: src/Transformers/AanvraagTransformer.php:189
+#: src/Transformers/VoorzieningCardTransformer.php:113
+msgid "Toegewezen"
+msgstr ""
+
+#: src/Transformers/AanvraagTransformer.php:89
+#: src/Transformers/AanvraagTransformer.php:190
+#: src/Transformers/VoorzieningCardTransformer.php:102
+msgid "Afgewezen"
+msgstr ""
+
+#: src/Transformers/AanvraagTransformer.php:92
+msgid "Besluit genomen"
+msgstr ""
+
+#: src/Transformers/AanvraagTransformer.php:160
+msgid "Document"
+msgstr ""
+
+#: src/Transformers/AanvraagTransformer.php:174
+msgid "Zorg in natura"
+msgstr ""
+
+#: src/Transformers/AanvraagTransformer.php:175
+msgid "Persoonsgebonden budget (pgb)"
+msgstr ""
+
+#: src/Transformers/AanvraagTransformer.php:176
+msgid "Financiële tegemoetkoming in de kosten"
+msgstr ""
+
+#: src/Transformers/AanvraagTransformer.php:177
+msgid "Om niet"
+msgstr ""
+
+#: src/Transformers/AanvraagTransformer.php:178
+msgid "Renteloze lening"
+msgstr ""
+
+#: src/Transformers/AanvraagTransformer.php:179
+msgid "Rentedragende lening"
+msgstr ""
+
+#: src/Transformers/VoorzieningCardTransformer.php:80
+#: src/Views/owc-single-wmo-aanvraag.blade.php:13
+msgid "Aanvraag in behandeling"
+msgstr ""
+
+#: src/Transformers/VoorzieningCardTransformer.php:82
+msgid "Aangevraagd op"
+msgstr ""
+
+#: src/Transformers/VoorzieningCardTransformer.php:99
+msgid "Besluit op"
+msgstr ""
+
+#. translators: 1: start date, 2: end date
+#: src/Transformers/VoorzieningCardTransformer.php:150
+#: src/Views/partials/owc-single-wmo-aanvraag-voorziening.blade.php:39
+#, php-format
+msgid "%1$s t/m %2$s"
+msgstr ""
+
+#. translators: %s: start date
+#: src/Transformers/VoorzieningCardTransformer.php:155
+#: src/Views/partials/owc-single-wmo-aanvraag-voorziening.blade.php:40
+#, php-format
+msgid "Vanaf %s"
+msgstr ""
+
+#: src/Views/owc-error.blade.php:12
+msgid "Er is een onbekende fout opgetreden. Probeer het later opnieuw."
+msgstr ""
+
+#: src/Views/owc-overview-wmo-aanvragen.blade.php:13
+msgid "Lopende voorzieningen"
+msgstr ""
+
+#: src/Views/owc-overview-wmo-aanvragen.blade.php:15
+msgid "Je hebt op dit moment geen lopende voorzieningen of aanvragen."
+msgstr ""
+
+#: src/Views/owc-overview-wmo-aanvragen.blade.php:18
+msgid "Afgeronde voorzieningen"
+msgstr ""
+
+#: src/Views/owc-overview-wmo-aanvragen.blade.php:20
+msgid "Je hebt nog geen afgeronde voorzieningen."
+msgstr ""
+
+#: src/Views/owc-single-wmo-aanvraag.blade.php:18
+msgid "Details"
+msgstr ""
+
+#: src/Views/owc-single-wmo-aanvraag.blade.php:22
+#: src/Views/partials/owc-single-wmo-aanvraag-voorziening.blade.php:19
+msgid "Status"
+msgstr ""
+
+#: src/Views/owc-single-wmo-aanvraag.blade.php:23
+msgid "Regeling"
+msgstr ""
+
+#: src/Views/owc-single-wmo-aanvraag.blade.php:24
+msgid "Datum hulpvraag"
+msgstr ""
+
+#: src/Views/owc-single-wmo-aanvraag.blade.php:25
+msgid "Datum aanmelding"
+msgstr ""
+
+#: src/Views/owc-single-wmo-aanvraag.blade.php:26
+msgid "Datum aanvraag"
+msgstr ""
+
+#: src/Views/owc-single-wmo-aanvraag.blade.php:27
+msgid "Aanvraagnummer"
+msgstr ""
+
+#: src/Views/owc-single-wmo-aanvraag.blade.php:32
+msgid "Besluit"
+msgstr ""
+
+#: src/Views/owc-single-wmo-aanvraag.blade.php:36
+msgid "Datum besluit"
+msgstr ""
+
+#: src/Views/owc-single-wmo-aanvraag.blade.php:37
+msgid "Beschikkingnummer"
+msgstr ""
+
+#: src/Views/owc-single-wmo-aanvraag.blade.php:38
+#: src/Views/partials/owc-single-wmo-aanvraag-voorziening.blade.php:26
+msgid "Toelichting"
+msgstr ""
+
+#: src/Views/owc-single-wmo-aanvraag.blade.php:48
+msgid "Documenten"
+msgstr ""
+
+#: src/Views/partials/file.blade.php:49
+msgid "Download"
+msgstr ""
+
+#: src/Views/partials/owc-single-wmo-aanvraag-voorziening.blade.php:14
+msgid "Resultaat"
+msgstr ""
+
+#: src/Views/partials/owc-single-wmo-aanvraag-voorziening.blade.php:20
+#: src/Views/partials/owc-single-wmo-aanvraag-voorziening.blade.php:50
+msgid "Ingangsdatum"
+msgstr ""
+
+#: src/Views/partials/owc-single-wmo-aanvraag-voorziening.blade.php:21
+#: src/Views/partials/owc-single-wmo-aanvraag-voorziening.blade.php:51
+msgid "Einddatum"
+msgstr ""
+
+#: src/Views/partials/owc-single-wmo-aanvraag-voorziening.blade.php:22
+msgid "Omvang"
+msgstr ""
+
+#: src/Views/partials/owc-single-wmo-aanvraag-voorziening.blade.php:23
+msgid "Leveringsvorm"
+msgstr ""
+
+#: src/Views/partials/owc-single-wmo-aanvraag-voorziening.blade.php:24
+msgid "Budget"
+msgstr ""
+
+#: src/Views/partials/owc-single-wmo-aanvraag-voorziening.blade.php:25
+msgid "Leverancier"
+msgstr ""
+
+#: src/Views/partials/owc-single-wmo-aanvraag-voorziening.blade.php:47
+#, php-format
+msgid "Toewijzing %s"
+msgstr ""
+
+#: src/Views/partials/owc-single-wmo-aanvraag-voorziening.blade.php:49
+msgid "Uitvoerder"
+msgstr ""
+
+#: src/Views/partials/owc-single-wmo-aanvraag-voorziening.blade.php:52
+msgid "Levering"
+msgstr ""
+
+#: build/mijn-wmo-aanvragen/block.json
+#: resources/blocks/mijn-wmo-aanvragen/block.json
+msgctxt "block title"
+msgid "Mijn Wmo aanvragen"
+msgstr ""
+
+#: build/mijn-wmo-aanvragen/block.json
+#: resources/blocks/mijn-wmo-aanvragen/block.json
+msgctxt "block description"
+msgid "Toont een overzicht van de Wmo-voorzieningen en -aanvragen voor de ingelogde inwoner."
+msgstr ""
+
+#: build/wmo-aanvraag/block.json
+#: resources/blocks/wmo-aanvraag/block.json
+msgctxt "block title"
+msgid "Wmo aanvraag"
+msgstr ""
+
+#: build/wmo-aanvraag/block.json
+#: resources/blocks/wmo-aanvraag/block.json
+msgctxt "block description"
+msgid "Toont de details van een Wmo-aanvraag van de ingelogde inwoner. Plaats dit blok op de pagina met de slug 'wmo-aanvraag'."
+msgstr ""

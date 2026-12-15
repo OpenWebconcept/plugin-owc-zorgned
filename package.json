@@ -14,7 +14,7 @@
 	"author": "",
 	"license": "ISC",
 	"devDependencies": {
-		"@wordpress/scripts": "^31.8.0"
+		"@wordpress/scripts": "^37.3.0"
 	},
 	"dependencies": {
 		"@gemeente-denhaag/card": "^5.2.0",

@@ -63,11 +63,17 @@ enum VoorzieningStatus: string
 	}
 
 	/**
-	 * Whether the voorziening belongs with the lopende voorzieningen, which includes one that has not started yet.
+	 * The overview tab the voorziening belongs to: gepland, lopend or afgesloten.
+	 *
+	 * @since NEXT
 	 */
-	public function is_lopend(): bool
+	public function groep(): string
 	{
-		return self::Beeindigd !== $this;
+		return match ($this) {
+			self::NogNietIngegaan => VoorzieningGroep::GEPLAND,
+			self::Lopend => VoorzieningGroep::LOPEND,
+			self::Beeindigd => VoorzieningGroep::AFGESLOTEN,
+		};
 	}
 
 	/**

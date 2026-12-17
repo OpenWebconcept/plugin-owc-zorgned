@@ -23,6 +23,7 @@ use OWC\Api\ZorgNed\DTO\Aanvraag;
 use OWC\Api\ZorgNed\DTO\BeschiktProduct;
 use OWC\Api\ZorgNed\Enum\ResultaatEnum;
 use OWC\ZorgNed\Providers\BlockServiceProvider;
+use OWC\ZorgNed\Support\VoorzieningGroep;
 use OWC\ZorgNed\Support\VoorzieningStatus;
 
 /**
@@ -46,18 +47,15 @@ class VoorzieningCardTransformer
 	/**
 	 * @param Aanvraag[] $aanvragen
 	 *
-	 * @return array{lopend: array, afgerond: array} Cards per group, newest first.
+	 * @return array{gepland: array, lopend: array, afgesloten: array} Cards per group, newest first.
 	 */
 	public function to_card_groups( array $aanvragen ): array
 	{
-		$groups = array(
-			'lopend'   => array(),
-			'afgerond' => array(),
-		);
+		$groups = array_fill_keys( VoorzieningGroep::ALL, array() );
 
 		foreach ($aanvragen as $aanvraag) {
 			foreach ($this->to_cards( $aanvraag ) as $card) {
-				$groups[ $card['lopend'] ? 'lopend' : 'afgerond' ][] = $card;
+				$groups[ $card['groep'] ][] = $card;
 			}
 		}
 
@@ -65,7 +63,7 @@ class VoorzieningCardTransformer
 	}
 
 	/**
-	 * @return array<int, array{card: array, lopend: bool, sorteerdatum: string}>
+	 * @return array<int, array{card: array, groep: string, sorteerdatum: string}>
 	 */
 	public function to_cards( Aanvraag $aanvraag ): array
 	{
@@ -80,7 +78,7 @@ class VoorzieningCardTransformer
 					__( 'Aanvraag in behandeling', 'owc-zorgned' ),
 					array( $aanvraag->regeling->omschrijving ),
 					$this->prefixed_date( __( 'Aangevraagd op', 'owc-zorgned' ), $datum ),
-					true,
+					VoorzieningGroep::LOPEND,
 					$datum
 				),
 			);
@@ -99,18 +97,18 @@ class VoorzieningCardTransformer
 		$besluit_context = $this->prefixed_date( __( 'Besluit op', 'owc-zorgned' ), $besluit_datum );
 
 		if (ResultaatEnum::Afgewezen === $product->resultaat) {
-			return $this->card( $aanvraag, $product->product->omschrijving, array( $regeling, __( 'Afgewezen', 'owc-zorgned' ) ), $besluit_context, false, $besluit_datum );
+			return $this->card( $aanvraag, $product->product->omschrijving, array( $regeling, __( 'Afgewezen', 'owc-zorgned' ) ), $besluit_context, VoorzieningGroep::AFGESLOTEN, $besluit_datum );
 		}
 
 		// An unknown resultaat must not be shown as a rejection, keep the card visible as lopend.
 		if (ResultaatEnum::Toegewezen !== $product->resultaat) {
-			return $this->card( $aanvraag, $product->product->omschrijving, array( $regeling ), $besluit_context, true, $besluit_datum );
+			return $this->card( $aanvraag, $product->product->omschrijving, array( $regeling ), $besluit_context, VoorzieningGroep::LOPEND, $besluit_datum );
 		}
 
 		$toegewezen = $product->toegewezenProduct;
 
 		if (null === $toegewezen) {
-			return $this->card( $aanvraag, $product->product->omschrijving, array( $regeling, __( 'Toegewezen', 'owc-zorgned' ) ), $besluit_context, true, $besluit_datum );
+			return $this->card( $aanvraag, $product->product->omschrijving, array( $regeling, __( 'Toegewezen', 'owc-zorgned' ) ), $besluit_context, VoorzieningGroep::LOPEND, $besluit_datum );
 		}
 
 		$leverancier = $toegewezen->leverancier?->omschrijving ?? ( $toegewezen->toewijzingen[0] ?? null )?->leverancier->omschrijving;
@@ -120,12 +118,12 @@ class VoorzieningCardTransformer
 			$product->product->omschrijving,
 			array( $regeling, $leverancier ),
 			$this->period( $toegewezen->datumIngangGeldigheid, $toegewezen->datumEindeGeldigheid ),
-			VoorzieningStatus::for_product( $toegewezen, $this->today )->is_lopend(),
+			VoorzieningStatus::for_product( $toegewezen, $this->today )->groep(),
 			$toegewezen->datumIngangGeldigheid
 		);
 	}
 
-	private function card( Aanvraag $aanvraag, string $title, array $sub_title_parts, ?string $context, bool $lopend, ?string $sorteerdatum ): array
+	private function card( Aanvraag $aanvraag, string $title, array $sub_title_parts, ?string $context, string $groep, ?string $sorteerdatum ): array
 	{
 		return array(
 			'card'         => array(
@@ -135,7 +133,7 @@ class VoorzieningCardTransformer
 				'context'    => (string) $context,
 				'href'       => BlockServiceProvider::aanvraag_url( $aanvraag->identificatie ),
 			),
-			'lopend'       => $lopend,
+			'groep'        => $groep,
 			'sorteerdatum' => (string) $sorteerdatum,
 		);
 	}

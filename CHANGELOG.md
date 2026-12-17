@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+
+-   Changed: The "Mijn Wmo aanvragen" overview has three tabs: Gepland, Lopend and Afgesloten. A voorziening that has not started yet is now shown under Gepland instead of Lopend.
+
 ## [v0.1.0] - 2026-12-15
 
 -   Added: First release of the connection between ZorgNed and WordPress.

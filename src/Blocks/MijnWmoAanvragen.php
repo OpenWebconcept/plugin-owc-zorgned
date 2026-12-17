@@ -48,8 +48,9 @@ class MijnWmoAanvragen extends AanvragenBlock
 				return owc_zorgned_render_view(
 					'owc-overview-wmo-aanvragen',
 					array(
-						'lopende_voorzieningen'   => $groups['lopend'],
-						'afgeronde_voorzieningen' => $groups['afgerond'],
+						'geplande_voorzieningen'   => $groups['gepland'],
+						'lopende_voorzieningen'    => $groups['lopend'],
+						'afgesloten_voorzieningen' => $groups['afgesloten'],
 					)
 				);
 			}

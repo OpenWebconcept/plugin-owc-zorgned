@@ -44,11 +44,11 @@ it(
 );
 
 it(
-	'counts a voorziening that has not started yet as lopend',
+	'puts a voorziening that has not started yet in the gepland tab',
 	function () {
-		expect( VoorzieningStatus::NogNietIngegaan->is_lopend() )->toBeTrue()
-		->and( VoorzieningStatus::Lopend->is_lopend() )->toBeTrue()
-		->and( VoorzieningStatus::Beeindigd->is_lopend() )->toBeFalse();
+		expect( VoorzieningStatus::NogNietIngegaan->groep() )->toBe( 'gepland' )
+		->and( VoorzieningStatus::Lopend->groep() )->toBe( 'lopend' )
+		->and( VoorzieningStatus::Beeindigd->groep() )->toBe( 'afgesloten' );
 	}
 );
 

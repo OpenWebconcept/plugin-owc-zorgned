@@ -10,14 +10,19 @@
 
 	$tabs = [
 	    [
-	        'label' => __('Lopende voorzieningen', 'owc-zorgned'),
+	        'label' => __('Gepland', 'owc-zorgned'),
+	        'cards' => $geplande_voorzieningen ?? [],
+	        'emptyMessage' => __('Je hebt op dit moment geen geplande voorzieningen.', 'owc-zorgned'),
+	    ],
+	    [
+	        'label' => __('Lopend', 'owc-zorgned'),
 	        'cards' => $lopende_voorzieningen ?? [],
 	        'emptyMessage' => __('Je hebt op dit moment geen lopende voorzieningen of aanvragen.', 'owc-zorgned'),
 	    ],
 	    [
-	        'label' => __('Afgeronde voorzieningen', 'owc-zorgned'),
-	        'cards' => $afgeronde_voorzieningen ?? [],
-	        'emptyMessage' => __('Je hebt nog geen afgeronde voorzieningen.', 'owc-zorgned'),
+	        'label' => __('Afgesloten', 'owc-zorgned'),
+	        'cards' => $afgesloten_voorzieningen ?? [],
+	        'emptyMessage' => __('Je hebt nog geen afgesloten voorzieningen.', 'owc-zorgned'),
 	    ],
 	];
 @endphp

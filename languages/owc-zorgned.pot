@@ -98,6 +98,7 @@ msgid "Document downloaden"
 msgstr ""
 
 #: src/Support/VoorzieningStatus.php:59
+#: src/Views/owc-overview-wmo-aanvragen.blade.php:18
 msgid "Lopend"
 msgstr ""
 
@@ -189,19 +190,23 @@ msgid "Er is een onbekende fout opgetreden. Probeer het later opnieuw."
 msgstr ""
 
 #: src/Views/owc-overview-wmo-aanvragen.blade.php:13
-msgid "Lopende voorzieningen"
+msgid "Gepland"
 msgstr ""
 
 #: src/Views/owc-overview-wmo-aanvragen.blade.php:15
-msgid "Je hebt op dit moment geen lopende voorzieningen of aanvragen."
-msgstr ""
-
-#: src/Views/owc-overview-wmo-aanvragen.blade.php:18
-msgid "Afgeronde voorzieningen"
+msgid "Je hebt op dit moment geen geplande voorzieningen."
 msgstr ""
 
 #: src/Views/owc-overview-wmo-aanvragen.blade.php:20
-msgid "Je hebt nog geen afgeronde voorzieningen."
+msgid "Je hebt op dit moment geen lopende voorzieningen of aanvragen."
+msgstr ""
+
+#: src/Views/owc-overview-wmo-aanvragen.blade.php:23
+msgid "Afgesloten"
+msgstr ""
+
+#: src/Views/owc-overview-wmo-aanvragen.blade.php:25
+msgid "Je hebt nog geen afgesloten voorzieningen."
 msgstr ""
 
 #: src/Views/owc-single-wmo-aanvraag.blade.php:18

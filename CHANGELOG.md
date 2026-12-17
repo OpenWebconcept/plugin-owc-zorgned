@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [v0.2.0] - 2026-12-17
 
 -   Changed: The "Mijn Wmo aanvragen" overview has three tabs: Gepland, Lopend and Afgesloten. A voorziening that has not started yet is now shown under Gepland instead of Lopend.
 

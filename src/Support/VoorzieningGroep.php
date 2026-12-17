@@ -4,7 +4,7 @@
  *
  * @package OWC_ZorgNed
  * @author  Yard | Digital Agency
- * @since   NEXT
+ * @since   0.2.0
  */
 
 declare(strict_types=1);
@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' )) {
 /**
  * The overview groups voorzieningen and aanvragen into these tabs, in this order.
  *
- * @since NEXT
+ * @since 0.2.0
  */
 final class VoorzieningGroep
 {

@@ -65,7 +65,7 @@ enum VoorzieningStatus: string
 	/**
 	 * The overview tab the voorziening belongs to: gepland, lopend or afgesloten.
 	 *
-	 * @since NEXT
+	 * @since 0.2.0
 	 */
 	public function groep(): string
 	{

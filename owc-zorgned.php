@@ -3,15 +3,13 @@
  * OWC ZorgNed.
  *
  * @package OWC_ZorgNed
- *
  * @author  Yard | Digital Agency
- *
  * @since   0.1.0
  *
  * Plugin Name:       OWC | ZorgNed
  * Plugin URI:        https://github.com/OpenWebconcept/plugin-owc-zorgned
  * Description:       Toont Wmo-gegevens uit ZorgNed in Mijn Omgeving.
- * Version:           0.1.0
+ * Version:           0.2.0
  * Author:            Yard | Digital Agency
  * Author URI:        https://www.yard.nl
  * License:           EUPL
@@ -32,7 +30,7 @@ if ( ! defined( 'ABSPATH' )) {
 	exit;
 }
 
-define( 'OWC_ZORGNED_VERSION', '0.1.0' );
+define( 'OWC_ZORGNED_VERSION', '0.2.0' );
 define( 'OWC_ZORGNED_FILE', __FILE__ );
 define( 'OWC_ZORGNED_DIR_PATH', plugin_dir_path( OWC_ZORGNED_FILE ) );
 define( 'OWC_ZORGNED_PLUGIN_URL', plugins_url( '/', OWC_ZORGNED_FILE ) );

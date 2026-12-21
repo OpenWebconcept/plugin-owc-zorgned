@@ -23,7 +23,6 @@
 	        __('Leveringsvorm', 'owc-zorgned') => $voorziening['leveringsvorm_label'],
 	        __('Budget', 'owc-zorgned') => null === $voorziening['budget'] ? null : '€ ' . number_format_i18n($voorziening['budget']),
 	        __('Leverancier', 'owc-zorgned') => $voorziening['leverancier'],
-	        __('Toelichting', 'owc-zorgned') => $voorziening['toelichting'],
 	    ];
 	}
 @endphp

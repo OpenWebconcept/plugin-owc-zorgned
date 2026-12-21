@@ -1,5 +1,9 @@
 # Changelog
 
+## [v0.2.1] - 2026-12-21
+
+-   Removed: The "Toelichting" field is no longer shown on a Wmo aanvraag, neither for the besluit nor for its voorzieningen.
+
 ## [v0.2.0] - 2026-12-17
 
 -   Changed: The "Mijn Wmo aanvragen" overview has three tabs: Gepland, Lopend and Afgesloten. A voorziening that has not started yet is now shown under Gepland instead of Lopend.

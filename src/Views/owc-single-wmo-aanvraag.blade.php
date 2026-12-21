@@ -35,7 +35,6 @@
 		'items' => [
 			__('Datum besluit', 'owc-zorgned') => $beschikking['datum_afgifte'],
 			__('Beschikkingnummer', 'owc-zorgned') => (string) $beschikking['beschikking_nummer'],
-			__('Toelichting', 'owc-zorgned') => $beschikking['toelichting'],
 		],
 	])
 

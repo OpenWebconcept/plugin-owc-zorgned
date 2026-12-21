@@ -97,7 +97,6 @@ class AanvraagTransformer
 		return array(
 			'beschikking_nummer' => $beschikking->beschikkingNummer,
 			'datum_afgifte'      => $this->format_date( $beschikking->datumAfgifte ),
-			'toelichting'        => $beschikking->toelichting,
 			'producten'          => array_map( array( $this, 'map_beschikt_product' ), $beschikking->beschikteProducten ),
 		);
 	}
@@ -127,7 +126,6 @@ class AanvraagTransformer
 			'leveringsvorm'       => $product->leveringsvorm?->value,
 			'leveringsvorm_label' => null === $product->leveringsvorm ? $this->unknown_code_label( $product->leveringsvormCode ) : $this->leveringsvorm_label( $product->leveringsvorm ),
 			'leverancier'         => $product->leverancier?->omschrijving,
-			'toelichting'         => $product->toelichting,
 			'toewijzingen'        => array_map( array( $this, 'map_toewijzing' ), $product->toewijzingen ),
 		);
 	}

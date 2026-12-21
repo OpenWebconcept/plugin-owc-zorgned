@@ -173,14 +173,14 @@ msgstr ""
 
 #. translators: 1: start date, 2: end date
 #: src/Transformers/VoorzieningCardTransformer.php:150
-#: src/Views/partials/owc-single-wmo-aanvraag-voorziening.blade.php:39
+#: src/Views/partials/owc-single-wmo-aanvraag-voorziening.blade.php:38
 #, php-format
 msgid "%1$s t/m %2$s"
 msgstr ""
 
 #. translators: %s: start date
 #: src/Transformers/VoorzieningCardTransformer.php:155
-#: src/Views/partials/owc-single-wmo-aanvraag-voorziening.blade.php:40
+#: src/Views/partials/owc-single-wmo-aanvraag-voorziening.blade.php:39
 #, php-format
 msgid "Vanaf %s"
 msgstr ""
@@ -250,12 +250,7 @@ msgstr ""
 msgid "Beschikkingnummer"
 msgstr ""
 
-#: src/Views/owc-single-wmo-aanvraag.blade.php:38
-#: src/Views/partials/owc-single-wmo-aanvraag-voorziening.blade.php:26
-msgid "Toelichting"
-msgstr ""
-
-#: src/Views/owc-single-wmo-aanvraag.blade.php:48
+#: src/Views/owc-single-wmo-aanvraag.blade.php:47
 msgid "Documenten"
 msgstr ""
 
@@ -268,12 +263,12 @@ msgid "Resultaat"
 msgstr ""
 
 #: src/Views/partials/owc-single-wmo-aanvraag-voorziening.blade.php:20
-#: src/Views/partials/owc-single-wmo-aanvraag-voorziening.blade.php:50
+#: src/Views/partials/owc-single-wmo-aanvraag-voorziening.blade.php:49
 msgid "Ingangsdatum"
 msgstr ""
 
 #: src/Views/partials/owc-single-wmo-aanvraag-voorziening.blade.php:21
-#: src/Views/partials/owc-single-wmo-aanvraag-voorziening.blade.php:51
+#: src/Views/partials/owc-single-wmo-aanvraag-voorziening.blade.php:50
 msgid "Einddatum"
 msgstr ""
 
@@ -293,16 +288,16 @@ msgstr ""
 msgid "Leverancier"
 msgstr ""
 
-#: src/Views/partials/owc-single-wmo-aanvraag-voorziening.blade.php:47
+#: src/Views/partials/owc-single-wmo-aanvraag-voorziening.blade.php:46
 #, php-format
 msgid "Toewijzing %s"
 msgstr ""
 
-#: src/Views/partials/owc-single-wmo-aanvraag-voorziening.blade.php:49
+#: src/Views/partials/owc-single-wmo-aanvraag-voorziening.blade.php:48
 msgid "Uitvoerder"
 msgstr ""
 
-#: src/Views/partials/owc-single-wmo-aanvraag-voorziening.blade.php:52
+#: src/Views/partials/owc-single-wmo-aanvraag-voorziening.blade.php:51
 msgid "Levering"
 msgstr ""
 

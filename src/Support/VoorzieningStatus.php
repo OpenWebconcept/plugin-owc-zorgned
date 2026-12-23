@@ -23,9 +23,18 @@ use OWC\Api\ZorgNed\DTO\ToegewezenProduct;
 
 /**
  * Determines the status of a toegewezen voorziening from its geldigheid dates only.
- * ZorgNed's actueel flag is ignored: it is also false for a voorziening that has not
- * started yet, or that was just toegewezen and has no toewijzingen yet, so it does not
- * mean beëindigd. Only a datumEindeGeldigheid in the past makes a voorziening beëindigd.
+ * Only a datumEindeGeldigheid in the past makes a voorziening beëindigd.
+ *
+ * ZorgNed's actueel flag is ignored, because it does not describe the voorziening.
+ * According to the supplier it depends on whether the voorziening runs through the
+ * berichtenverkeer (iWmo):
+ * - With berichtenverkeer, actueel only reflects the leveringen (their start-stops):
+ *   true while a levering has no einddatum or one in the future, false otherwise.
+ *   The voorziening itself plays no part, so a voorziening that is still valid gives
+ *   false once its levering has ended. In practice actueel is also false for a
+ *   voorziening without any levering yet, e.g. one that was just toegewezen.
+ * - Without berichtenverkeer, actueel follows the voorziening's datumEindeGeldigheid:
+ *   true when it is empty or in the future.
  *
  * @since 0.1.0
  */
